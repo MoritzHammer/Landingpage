@@ -24,7 +24,7 @@ nginx fügt beide Listen per SSI in die Seiten ein, es gibt also keinen Build-Sc
 
 Icons liegen in `site/icons/public/` bzw. `site/icons/intern/` als `<name>-light` und `<name>-dark`
 (nur SVG, 512 x 512). Neue Icons danach mit `node tools/normalize-icons.js site/icons/*/*.svg` auf einheitliches Innen-Padding bringen. Quelle sind die Dienst-Icons aus `design/icons/services/` der Bibliothek;
-das Habits-Icon ist neu in derselben Formensprache.
+Habits und Info kommen aus den jeweiligen Repos. Die Heimnetz-Icons sind die Original-Logos der Dienste aus [homarr-labs/dashboard-icons](https://github.com/homarr-labs/dashboard-icons) (Router: Ubiquiti UniFi).
 
 ## Deployment mit Portainer
 
