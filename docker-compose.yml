@@ -13,3 +13,11 @@ services:
       # IP/Netz deines Reverse Proxys (z. B. Nginx Proxy Manager). Leer lassen ohne Proxy.
       TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
     mem_limit: 64m
+
+# Festes Subnetz: sonst wählt Docker selbst eins, und wenn die 172er-Bereiche
+# belegt sind, nimmt es 192.168.x.x und kollidiert mit dem Heimnetz.
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 10.201.0.0/24
