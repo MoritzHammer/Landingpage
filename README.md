@@ -26,6 +26,13 @@ Icons liegen in `site/icons/public/` bzw. `site/icons/intern/` als `<name>-light
 (nur SVG, 512 x 512). Neue Icons danach mit `node tools/normalize-icons.js site/icons/*/*.svg` auf einheitliches Innen-Padding bringen. Quelle sind die Dienst-Icons aus `design/icons/services/` der Bibliothek;
 Habits und Info kommen aus den jeweiligen Repos. Die Heimnetz-Icons sind die Original-Logos der Dienste aus [homarr-labs/dashboard-icons](https://github.com/homarr-labs/dashboard-icons) (Router: Ubiquiti UniFi).
 
+## Als App installieren (PWA)
+
+Die Seite ist eine installierbare Web-App: auf dem iPhone in Safari „Teilen → Zum Home-Bildschirm“,
+in Chrome/Edge „App installieren“. Der Service Worker (`site/sw.js`) speichert nur die Offline-Seite,
+Schriften und CSS. Die Startseite selbst kommt immer frisch vom Server, damit die Sichtbarkeit je nach
+Netz stimmt. Nach Änderungen an `sw.js` die Cache-Version (`startseite-v1`) erhöhen.
+
 ## Deployment mit Portainer
 
 1. **Stacks → Add stack → Repository**
