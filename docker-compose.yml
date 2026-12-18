@@ -3,19 +3,13 @@ services:
     build: .
     image: startseite:latest
     container_name: startseite
-    restart: unless-stopped
+    # Bei Fehlern höchstens 5 Neustarts, keine Endlosschleife.
+    restart: on-failure:5
     ports:
       - "${PORT:-8090}:80"
     environment:
-      # Netze, die alle Dienste sehen. Wireguard-Netz ggf. ergänzen (z. B. 10.8.0.0/24).
-      INTERNAL_NETS: "${INTERNAL_NETS:-192.168.0.0/16 10.0.0.0/8 fd00::/8}"
+      # Netze, die alle Dienste sehen. Ohne Anführungszeichen, getrennt mit Leerzeichen oder Komma.
+      INTERNAL_NETS: ${INTERNAL_NETS:-192.168.178.0/24 10.8.0.0/24}
       # IP/Netz deines Reverse Proxys (z. B. Nginx Proxy Manager). Leer lassen ohne Proxy.
-      TRUSTED_PROXIES: "${TRUSTED_PROXIES:-}"
-    read_only: true
-    tmpfs:
-      - /var/cache/nginx
-      - /var/run
-    deploy:
-      resources:
-        limits:
-          memory: 32M
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+    mem_limit: 64m
