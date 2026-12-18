@@ -36,7 +36,7 @@ das Habits-Icon ist neu in derselben Formensprache.
    | Variable | Bedeutung | Standard |
    |---|---|---|
    | `PORT` | Port auf dem Host (8080 ist bei dir schon belegt) | `8090` |
-   | `INTERNAL_NETS` | Netze, die alles sehen, mit Leerzeichen getrennt. **Wireguard-Netz ergänzen**, z. B. `192.168.178.0/24 10.8.0.0/24` | `192.168.0.0/16 10.0.0.0/8 fd00::/8` |
+   | `INTERNAL_NETS` | Netze, die alles sehen, mit Leerzeichen oder Komma getrennt, **ohne Anführungszeichen**. **Wireguard-Netz ergänzen**, z. B. `192.168.178.0/24 10.8.0.0/24` | `192.168.178.0/24 10.8.0.0/24` |
    | `TRUSTED_PROXIES` | IP/Netz des Reverse Proxys (z. B. Nginx Proxy Manager, Traefik). Nur dann wird `X-Forwarded-For` ausgewertet. | leer |
 
 4. Optional **GitOps updates** aktivieren, dann zieht Portainer Änderungen aus `main` automatisch
@@ -65,3 +65,13 @@ docker compose up --build
 # intern simulieren:
 INTERNAL_NETS="172.16.0.0/12" docker compose up --build
 ```
+
+## Fehlersuche
+
+```sh
+docker logs startseite            # Zeile "15-network.sh: interne Netze: ..." zeigt, was erkannt wurde
+docker inspect --format '{{.State.Health.Status}}' startseite
+```
+
+Ungültige Einträge in `INTERNAL_NETS` / `TRUSTED_PROXIES` werden übersprungen und im Log genannt;
+der Container startet trotzdem. Nach fünf Fehlstarts hört Docker auf, neu zu starten.
