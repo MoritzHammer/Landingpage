@@ -1,7 +1,8 @@
 services:
   startseite:
     build: .
-    image: startseite:latest
+    # Kein image: Portainer würde sonst versuchen, "startseite" aus Docker Hub zu ziehen.
+    pull_policy: build
     container_name: startseite
     # Bei Fehlern höchstens 5 Neustarts, keine Endlosschleife.
     restart: on-failure:5
