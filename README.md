@@ -1,28 +1,30 @@
 # Startseite – moritzhammer.org
 
-Schlichte App-Übersicht meiner Dienste: Icon mit Namen darunter, wie auf einem Handy-Homescreen.
-Reines HTML + CSS, kein JavaScript, keine externen Schriften oder Bibliotheken. Läuft in einem
-nginx-Container mit ca. 3 MB RAM.
+App-Übersicht meiner Dienste: Icon mit Namen darunter. Designsprache aus
+[`DESIGN.md` der Bibliothek](https://github.com/MoritzHammer/library) (Tokens, Schriften, Bauhaus-Icons).
+Reines HTML + CSS, kein JavaScript, keine externen Quellen. Tag und Nacht folgen der Systemeinstellung.
+Läuft in einem nginx-Container mit ca. 3 MB RAM, die Seite wiegt beim ersten Aufruf rund 100 KB.
 
-**Sichtbarkeit:** Aus dem Heimnetz oder über Wireguard zeigt `/` alle Dienste. Aus dem Internet
-zeigt `/` nur eine leere Seite, die Dienstliste (`apps.html`) und die Icons (`/icons/`) liefern 404.
-Entschieden wird serverseitig über die IP-Adresse des Aufrufers, die Liste verlässt den Server also
-nie nach außen.
+**Sichtbarkeit:** Aus dem Internet zeigt `/` nur die öffentlichen Dienste. Aus dem Heimnetz oder über
+Wireguard zeigt `/` zusätzlich die Dienste im Abschnitt „Heimnetz“. Entschieden wird serverseitig über die
+IP-Adresse des Aufrufers; die interne Liste und ihre Icons (`/icons/intern/`) liefern von außen 404.
 
 ## Dienste bearbeiten
 
-Alles steht in [`site/apps.html`](site/apps.html). Pro Dienst ein `<li>`:
+| Datei | Inhalt | Sichtbar |
+|---|---|---|
+| [`site/partials/public.html`](site/partials/public.html) | öffentliche Dienste | immer |
+| [`site/partials/intern.html`](site/partials/intern.html) | interne Dienste | nur Heimnetz / Wireguard |
+
+nginx fügt beide Listen per SSI in die Seiten ein, es gibt also keinen Build-Schritt. Pro Dienst ein `<li>`:
 
 ```html
-<!-- mit Icon-Datei (site/icons/, quadratisch, z. B. 128×128 PNG oder SVG) -->
-<li><a class="app" href="https://dienst.moritzhammer.org"><img src="/icons/dienst.svg" alt="" width="64" height="64"><span>Dienst</span></a></li>
-
-<!-- ohne Icon-Datei: Buchstabe auf Farbe -->
-<li><a class="app" href="https://dienst.moritzhammer.org"><b class="mono" style="background:#0a84ff">D</b><span>Dienst</span></a></li>
+<li><a class="app" href="https://dienst.moritzhammer.org" title="Dienst öffnen"><span class="app-icon"><picture><source srcset="/icons/public/dienst-dark.svg" media="(prefers-color-scheme: dark)"><img src="/icons/public/dienst-light.svg" alt="" width="72" height="72"></picture></span><span class="app-name">Dienst</span></a></li>
 ```
 
-Weitere Gruppen: einfach ein neues `<h2>` mit eigener `<ul class="grid">` darunter.
-Farben und Größen stehen oben in [`site/style.css`](site/style.css) (`:root`).
+Icons liegen in `site/icons/public/` bzw. `site/icons/intern/` als `<name>-light` und `<name>-dark`
+(SVG, oder WebP mit 144 px). Quelle sind die Dienst-Icons aus `design/icons/services/` der Bibliothek;
+das Habits-Icon ist neu in derselben Formensprache.
 
 ## Deployment mit Portainer
 
@@ -54,7 +56,7 @@ Damit du zu Hause bzw. über Wireguard als intern erkannt wirst, muss deine Anfr
 lokalen IP ankommen. Am sichersten per **Split-DNS**: im Router/Pi-hole/AdGuard
 `moritzhammer.org` auf die lokale IP des Proxys zeigen lassen und im Wireguard-Client diesen DNS
 eintragen. Ohne Split-DNS läuft der Aufruf über die öffentliche IP (Hairpin-NAT) und du siehst
-ggf. auch zu Hause die leere Seite.
+ggf. auch zu Hause nur die öffentlichen Dienste.
 
 ## Lokal testen
 
