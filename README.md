@@ -35,7 +35,7 @@ das Habits-Icon ist neu in derselben Formensprache.
 
    | Variable | Bedeutung | Standard |
    |---|---|---|
-   | `PORT` | Port auf dem Host (8080 ist bei dir schon belegt) | `8090` |
+   | `PORT` | Port auf dem Host (8080 ist bei dir schon belegt) | `8091` |
    | `INTERNAL_NETS` | Netze, die alles sehen, mit Leerzeichen oder Komma getrennt, **ohne Anführungszeichen**. **Wireguard-Netz ergänzen**, z. B. `192.168.178.0/24 10.8.0.0/24` | `192.168.178.0/24 10.8.0.0/24` |
    | `TRUSTED_PROXIES` | IP/Netz des Reverse Proxys (z. B. Nginx Proxy Manager, Traefik). Nur dann wird `X-Forwarded-For` ausgewertet. | leer |
 
@@ -46,7 +46,7 @@ das Habits-Icon ist neu in derselben Formensprache.
 
 Der Container spricht nur HTTP auf Port 80. TLS übernimmt der vorhandene Reverse Proxy:
 
-- Proxy-Host `moritzhammer.org` → `http://<docker-host>:8090`
+- Proxy-Host `moritzhammer.org` → `http://<docker-host>:8091`
 - Die IP des Proxys (bzw. sein Docker-Netz, z. B. `172.18.0.0/16`) in `TRUSTED_PROXIES` eintragen,
   sonst sieht der Container nur die Proxy-IP.
 - **Wichtig:** Docker-Netze (`172.16.0.0/12`) **nicht** in `INTERNAL_NETS` aufnehmen, sonst gilt

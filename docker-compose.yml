@@ -7,7 +7,7 @@ services:
     # Bei Fehlern höchstens 5 Neustarts, keine Endlosschleife.
     restart: on-failure:5
     ports:
-      - "${PORT:-8090}:80"
+      - "${PORT:-8091}:80"
     environment:
       # Netze, die alle Dienste sehen. Ohne Anführungszeichen, getrennt mit Leerzeichen oder Komma.
       INTERNAL_NETS: ${INTERNAL_NETS:-192.168.178.0/24 10.8.0.0/24}
