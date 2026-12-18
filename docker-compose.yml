@@ -1,0 +1,21 @@
+services:
+  startseite:
+    build: .
+    image: startseite:latest
+    container_name: startseite
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:80"
+    environment:
+      # Netze, die alle Dienste sehen. Wireguard-Netz ggf. ergänzen (z. B. 10.8.0.0/24).
+      INTERNAL_NETS: "${INTERNAL_NETS:-192.168.0.0/16 10.0.0.0/8 fd00::/8}"
+      # IP/Netz deines Reverse Proxys (z. B. Nginx Proxy Manager). Leer lassen ohne Proxy.
+      TRUSTED_PROXIES: "${TRUSTED_PROXIES:-}"
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    deploy:
+      resources:
+        limits:
+          memory: 32M
