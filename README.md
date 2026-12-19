@@ -33,6 +33,11 @@ in Chrome/Edge „App installieren“. Der Service Worker (`site/sw.js`) speiche
 Schriften und CSS. Die Startseite selbst kommt immer frisch vom Server, damit die Sichtbarkeit je nach
 Netz stimmt. Nach Änderungen an `sw.js` die Cache-Version (`startseite-v2`) erhöhen.
 
+Die App-Icons (`site/pwa/`, `site/apple-touch-icon.png`) folgen den Vorgaben der Bibliothek:
+dunkle, vollflächige Fläche ohne eigene Rundung, Zeichen mittig mit 312 von 512 px, Maskable kleiner
+für die sichere Zone. Neu erzeugen mit `node tools/render-pwa-icons.js` und danach die `?v=` Nummer
+in `manifest.webmanifest` und den HTML-Seiten erhöhen, sonst behalten Geräte das alte Icon.
+
 ## Deployment mit Portainer
 
 1. **Stacks → Add stack → Repository**
