@@ -31,7 +31,7 @@ Habits und Info kommen aus den jeweiligen Repos. Die Heimnetz-Icons sind die Ori
 Die Seite ist eine installierbare Web-App: auf dem iPhone in Safari „Teilen → Zum Home-Bildschirm“,
 in Chrome/Edge „App installieren“. Der Service Worker (`site/sw.js`) speichert nur die Offline-Seite,
 Schriften und CSS. Die Startseite selbst kommt immer frisch vom Server, damit die Sichtbarkeit je nach
-Netz stimmt. Nach Änderungen an `sw.js` die Cache-Version (`startseite-v1`) erhöhen.
+Netz stimmt. Nach Änderungen an `sw.js` die Cache-Version (`startseite-v2`) erhöhen.
 
 ## Deployment mit Portainer
 
