@@ -31,7 +31,7 @@ Habits und Info kommen aus den jeweiligen Repos. Die Heimnetz-Icons sind die Ori
 Die Seite ist eine installierbare Web-App: auf dem iPhone in Safari „Teilen → Zum Home-Bildschirm“,
 in Chrome/Edge „App installieren“. Der Service Worker (`site/sw.js`) speichert nur die Offline-Seite,
 Schriften und CSS. Die Startseite selbst kommt immer frisch vom Server, damit die Sichtbarkeit je nach
-Netz stimmt. Nach Änderungen an `sw.js` die Cache-Version (`startseite-v2`) erhöhen.
+Netz stimmt. Nach Änderungen an `sw.js` die Cache-Version (`startseite-v3`) erhöhen. Bei geänderten Icons oder CSS die `?v=` Nummer in den HTML-Dateien und Partials erhöhen, damit Browser und Cloudflare die neue Datei laden.
 
 Die App-Icons (`site/pwa/`, `site/apple-touch-icon.png`) folgen den Vorgaben der Bibliothek:
 dunkle, vollflächige Fläche ohne eigene Rundung, Zeichen mittig mit 312 von 512 px, Maskable kleiner

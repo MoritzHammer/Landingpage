@@ -3,9 +3,9 @@
 // der Server je nach Netz, deshalb kommt "/" immer frisch vom Server.
 // Offline zeigt die App eine kurze Hinweisseite.
 const OFFLINE = "/offline.html";
-const CACHE = "startseite-v2";
+const CACHE = "startseite-v3";
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll([OFFLINE, "/style.css", "/fonts/big-shoulders-display-latin.woff2", "/fonts/instrument-sans-latin.woff2"])));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll([OFFLINE, "/style.css?v=13", "/fonts/big-shoulders-display-latin.woff2", "/fonts/instrument-sans-latin.woff2"])));
   self.skipWaiting();
 });
 self.addEventListener("activate", (e) => {
