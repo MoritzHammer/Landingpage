@@ -5,7 +5,7 @@ services:
     pull_policy: build
     container_name: startseite
     # Bei Fehlern höchstens 5 Neustarts, keine Endlosschleife.
-    restart: on-failure:5
+    restart: unless-stopped
     ports:
       - "${PORT:-8091}:80"
     environment:
