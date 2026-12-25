@@ -2,8 +2,8 @@
 
 App-Übersicht meiner Dienste: Icon mit Namen darunter. Designsprache aus
 [`DESIGN.md` der Bibliothek](https://github.com/MoritzHammer/library) (Tokens, Schriften, Bauhaus-Icons).
-Reines HTML + CSS, kein JavaScript, keine externen Quellen. Tag und Nacht folgen der Systemeinstellung.
-Läuft in einem nginx-Container mit ca. 3 MB RAM, die Seite wiegt beim ersten Aufruf rund 100 KB.
+Hugo mit dem Bauhaus-Kit-Theme, nur ein kleines Skript für Tag/Nacht, keine externen Quellen. Tag und Nacht folgen der Systemeinstellung, im Kopf lässt es sich umschalten.
+Läuft in einem nginx-Container (Hugo baut nur beim Image-Build).
 
 **Sichtbarkeit:** Aus dem Internet zeigt `/` nur die öffentlichen Dienste. Aus dem Heimnetz oder über
 Wireguard zeigt `/` zusätzlich die Dienste im Abschnitt „Heimnetz“. Entschieden wird serverseitig über die
@@ -11,27 +11,29 @@ IP-Adresse des Aufrufers; die interne Liste und ihre Icons (`/icons/intern/`) li
 
 ## Dienste bearbeiten
 
-| Datei | Inhalt | Sichtbar |
-|---|---|---|
-| [`site/partials/public.html`](site/partials/public.html) | öffentliche Dienste | immer |
-| [`site/partials/intern.html`](site/partials/intern.html) | interne Dienste | nur Heimnetz / Wireguard |
+Alle Dienste stehen in [`data/apps.yaml`](data/apps.yaml), getrennt nach `public` (immer sichtbar) und `intern` (nur Heimnetz / Wireguard). Pro Dienst ein Eintrag:
 
-nginx fügt beide Listen per SSI in die Seiten ein, es gibt also keinen Build-Schritt. Pro Dienst ein `<li>`:
-
-```html
-<li><a class="app" href="https://dienst.moritzhammer.org" title="Dienst öffnen"><span class="app-icon"><picture><source srcset="/icons/public/dienst-dark.svg" media="(prefers-color-scheme: dark)"><img src="/icons/public/dienst-light.svg" alt="" width="72" height="72"></picture></span><span class="app-name">Dienst</span></a></li>
+```yaml
+- name: "Dienst"
+  url: "https://dienst.moritzhammer.org"
+  title: "Dienst öffnen"
+  icon: "/icons/public/dienst"
 ```
 
-Icons liegen in `site/icons/public/` bzw. `site/icons/intern/` als `<name>-light` und `<name>-dark`
-(nur SVG, 512 x 512). Neue Icons danach mit `node tools/normalize-icons.js site/icons/*/*.svg` auf einheitliches Innen-Padding bringen. Quelle sind die Dienst-Icons aus `design/icons/services/` der Bibliothek;
-Habits und Info kommen aus den jeweiligen Repos. Die Heimnetz-Icons sind die Original-Logos der Dienste aus [homarr-labs/dashboard-icons](https://github.com/homarr-labs/dashboard-icons) (Router: Ubiquiti UniFi).
+Icons liegen in `static/icons/public/` bzw. `static/icons/intern/` als `<name>-light.svg` und `<name>-dark.svg` (nur SVG, 512 x 512). Quelle sind die Dienst-Icons aus `design/icons/services/` der Bibliothek; Habits und Info kommen aus den jeweiligen Repos. Die Heimnetz-Icons sind die Original-Logos der Dienste aus [homarr-labs/dashboard-icons](https://github.com/homarr-labs/dashboard-icons) (Router: Ubiquiti UniFi).
+
+Hugo erzeugt `public.html`, `apps.html` und die Listen unter `partials/`. nginx fügt die Listen per SSI ein, deshalb baut der Container ohne `--minify` (der würde die SSI-Kommentare entfernen). Die Sichtbarkeit entscheidet weiter nginx anhand der IP.
+
+## Kit und Theme
+
+Tokens, Schriften, Kopfzeile, Tag/Nacht und das Dienst-Raster kommen aus dem Theme [Bauhaus-Kit](https://github.com/MoritzHammer/Bauhaus-Kit) (`themes/bauhaus-kit`, `static/kit`, nie von Hand ändern). Aktualisieren: `node <kit>/tools/sync-hugo.mjs .`, prüfen: `node themes/bauhaus-kit/check.mjs .`. Eigenes liegt in `layouts/` (Seiten, Fußzeile, Logo, `sw.js`-Erzeugung in `head-extra.html`). Das kleine Skript des Kits setzt Tag oder Nacht vor dem ersten Zeichnen und merkt sich die Wahl (`mh_theme`, gleiche Regel wie Bibliothek und Info). Lokal ansehen: `hugo server`, dort fehlt SSI, die Listen erscheinen erst im Container.
 
 ## Als App installieren (PWA)
 
 Die Seite ist eine installierbare Web-App: auf dem iPhone in Safari „Teilen → Zum Home-Bildschirm“,
 in Chrome/Edge „App installieren“. Der Service Worker (`site/sw.js`) speichert nur die Offline-Seite,
 Schriften und CSS. Die Startseite selbst kommt immer frisch vom Server, damit die Sichtbarkeit je nach
-Netz stimmt. Nach Änderungen an `sw.js` die Cache-Version (`startseite-v3`) erhöhen. Bei geänderten Icons oder CSS die `?v=` Nummer in den HTML-Dateien und Partials erhöhen, damit Browser und Cloudflare die neue Datei laden.
+Netz stimmt. Der Cache-Name folgt der Kit-Version (`startseite-<Version>`), Seiten-CSS und -JS haben einen Hash im Namen.
 
 Die App-Icons (`site/pwa/`, `site/apple-touch-icon.png`) folgen den Vorgaben der Bibliothek:
 dunkle, vollflächige Fläche ohne eigene Rundung, Zeichen mittig mit 312 von 512 px, Maskable kleiner

@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="stack stack--loose">
+  <header class="page-head page-head--center"><h1 class="section-title">Dienste</h1></header>
+  {{- /* Welche Liste sichtbar ist, entscheidet nginx je nach Netz. Die Listen kommen per SSI aus /partials/. */}}
+  <section class="stack" aria-labelledby="sec-public">
+    {{- if eq .Params.variant "intern" }}<div class="page-head page-head--center"><h2 class="shelf-title" id="sec-public">Öffentlich</h2></div>{{ else }}<h2 class="visually-hidden" id="sec-public">Öffentliche Dienste</h2>{{ end }}
+    {{ "<!--# include virtual=\"/partials/public.html\" -->" | safeHTML }}
+  </section>
+  {{- if eq .Params.variant "intern" }}
+  <section class="stack" aria-labelledby="sec-intern">
+    <div class="page-head page-head--center"><h2 class="shelf-title" id="sec-intern">Heimnetz</h2></div>
+    {{ "<!--# include virtual=\"/partials/intern.html\" -->" | safeHTML }}
+  </section>
+  {{- end }}
+</div>
+{{ end }}

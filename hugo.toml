@@ -1,0 +1,15 @@
+baseURL = "https://moritzhammer.org/"
+languageCode = "de-DE"
+defaultContentLanguage = "de"
+title = "Moritz Hammer"
+theme = "bauhaus-kit"
+# Die Seiten heißen /public.html, /apps.html und /partials/*.html, nginx fügt die Listen per SSI ein.
+uglyURLs = true
+disableKinds = ["taxonomy", "term", "RSS", "sitemap", "robotsTXT"]
+
+[params]
+  noindex = true
+  wordmark = "Moritz Hammer"
+  icon = "/favicon.svg"
+  appleTouchIcon = "/apple-touch-icon.png"
+  manifest = "/manifest.webmanifest"

@@ -1,11 +1,12 @@
 // Service Worker: nur damit die Seite als App installierbar ist.
 // Bewusst ohne Cache für die Startseite: welche Dienste sichtbar sind, entscheidet
 // der Server je nach Netz, deshalb kommt "/" immer frisch vom Server.
-// Offline zeigt die App eine kurze Hinweisseite.
+// Offline zeigt die App eine kurze Hinweisseite. Die Cache-Version folgt dem Kit.
 const OFFLINE = "/offline.html";
-const CACHE = "startseite-v3";
+const CACHE = "startseite-{{ .version }}";
+const FILES = [OFFLINE, {{ range .files }}"{{ . }}", {{ end }}];
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll([OFFLINE, "/style.css?v=13", "/fonts/big-shoulders-display-latin.woff2", "/fonts/instrument-sans-latin.woff2"])));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));
   self.skipWaiting();
 });
 self.addEventListener("activate", (e) => {
@@ -13,5 +14,5 @@ self.addEventListener("activate", (e) => {
 });
 self.addEventListener("fetch", (e) => {
   if (e.request.mode !== "navigate") return;
-  e.respondWith(fetch(e.request).catch(() => caches.match(OFFLINE)));
+  e.respondWith(fetch(e.request).catch(() => caches.match(OFFLINE))); // kit-ok: Service Worker braucht fetch
 });
