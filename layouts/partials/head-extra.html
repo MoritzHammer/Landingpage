@@ -1,0 +1,12 @@
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Dienste">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script src="/sw-register.js" defer></script>
+  {{- /* sw.js entsteht hier, damit Cache-Name und Dateiliste dem Kit folgen. */}}
+  {{- $v := readFile "static/kit/VERSION" | chomp }}
+  {{- $css := resources.Get "css/bauhaus-site.css" | resources.Fingerprint }}
+  {{- $files := slice $css.RelPermalink "/kit/fonts/big-shoulders-display-latin.woff2" "/kit/fonts/instrument-sans-latin.woff2" }}
+  {{- range slice "tokens" "base" "components" "shell" }}{{ $files = $files | append (printf "/kit/css/%s.css?v=%s" . $v) }}{{ end }}
+  {{- $sw := resources.Get "js/sw.js" | resources.ExecuteAsTemplate "sw.js" (dict "version" $v "files" $files) }}
+  {{- $_ := $sw.RelPermalink }}

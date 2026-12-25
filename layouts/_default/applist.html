@@ -1,0 +1,2 @@
+{{- /* Nur die Liste, ohne Seitenrahmen: nginx fügt sie per SSI in die Seiten ein. */ -}}
+{{ partial "app-grid.html" (index site.Data.apps .Title) }}
