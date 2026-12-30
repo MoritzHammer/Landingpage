@@ -14,7 +14,7 @@ services:
       # IP/Netz deines Reverse Proxys (z. B. Nginx Proxy Manager). Leer lassen ohne Proxy.
       TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
       # Quiz-App im Heimnetz, liefert die Liste der laufenden Quizze. "off" schaltet sie ab.
-      QUIZ_URL: ${QUIZ_URL:-http://192.168.178.90:8090}
+      QUIZ_URL: ${QUIZ_URL:-http://192.168.178.90:8095}
       # Dorthin zeigen die Einträge der Liste.
       QUIZ_PUBLIC_URL: ${QUIZ_PUBLIC_URL:-https://quiz.moritzhammer.org}
     mem_limit: 64m
