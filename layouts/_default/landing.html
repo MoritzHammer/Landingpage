@@ -1,6 +1,14 @@
 {{ define "main" }}
 <div class="stack stack--loose">
   <header class="page-head page-head--center"><h1 class="section-title">Dienste</h1></header>
+  {{- /* Laufende Quizze, die eine PIN haben. Die Zeilen kommen von der Quiz-App, ohne laufendes Quiz fehlt der ganze Abschnitt. */}}
+  {{ "<!--# include virtual=\"/partials/quizze\" set=\"quizze\" -->" | safeHTML }}
+  {{ "<!--# if expr=\"$quizze = /^<li>/\" -->" | safeHTML }}
+  <section class="stack" aria-labelledby="sec-quizze">
+    <div class="page-head page-head--center"><h2 class="shelf-title" id="sec-quizze">Laufende Quizze</h2></div>
+    <ul class="list">{{ "<!--# echo var=\"quizze\" encoding=\"none\" -->" | safeHTML }}</ul>
+  </section>
+  {{ "<!--# endif -->" | safeHTML }}
   {{- /* Welche Liste sichtbar ist, entscheidet nginx je nach Netz. Die Listen kommen per SSI aus /partials/. */}}
   <section class="stack" aria-labelledby="sec-public">
     {{- if eq .Params.variant "intern" }}<div class="page-head page-head--center"><h2 class="shelf-title" id="sec-public">Öffentlich</h2></div>{{ else }}<h2 class="visually-hidden" id="sec-public">Öffentliche Dienste</h2>{{ end }}
