@@ -58,7 +58,7 @@ in `manifest.webmanifest` und den HTML-Seiten erhöhen, sonst behalten Geräte d
    | `PORT` | Port auf dem Host (8080 ist bei dir schon belegt) | `8091` |
    | `INTERNAL_NETS` | Netze, die alles sehen, mit Leerzeichen oder Komma getrennt, **ohne Anführungszeichen**. **Wireguard-Netz ergänzen**, z. B. `192.168.178.0/24 10.8.0.0/24` | `192.168.178.0/24 10.8.0.0/24` |
    | `TRUSTED_PROXIES` | IP/Netz des Reverse Proxys (z. B. Nginx Proxy Manager, Traefik). Nur dann wird `X-Forwarded-For` ausgewertet. | leer |
-   | `QUIZ_URL` | Quiz-App im Heimnetz, für die Liste der laufenden Quizze. `off` schaltet sie ab. | `http://192.168.178.90:8090` |
+   | `QUIZ_URL` | Quiz-App im Heimnetz, für die Liste der laufenden Quizze. `off` schaltet sie ab. | `http://192.168.178.90:8095` |
    | `QUIZ_PUBLIC_URL` | Adresse, auf die die Einträge der Liste zeigen | `https://quiz.moritzhammer.org` |
 
 4. Optional **GitOps updates** aktivieren, dann zieht Portainer Änderungen aus `main` automatisch
