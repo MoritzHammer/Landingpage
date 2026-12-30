@@ -24,6 +24,12 @@ Icons liegen in `static/icons/public/` bzw. `static/icons/intern/` als `<name>-l
 
 Hugo erzeugt `public.html`, `apps.html` und die Listen unter `partials/`. nginx fügt die Listen per SSI ein, deshalb baut der Container ohne `--minify` (der würde die SSI-Kommentare entfernen). Die Sichtbarkeit entscheidet weiter nginx anhand der IP.
 
+## Laufende Quizze
+
+Hat ein Quiz in der [Quiz-App](https://github.com/MoritzHammer/quiz) eine PIN (dort im Menü „Mit PIN beitreten lassen“), steht sein Name über den Diensten unter „Laufende Quizze“, auch von außen. Ein Tipp darauf führt zur PIN-Abfrage der Quiz-App. Ohne laufendes Quiz fehlt der Abschnitt.
+
+nginx holt die Liste bei jedem Aufruf der Startseite aus dem Heimnetz (`QUIZ_URL`, Pfad `/mit/api/aushang`) und baut sie per SSI ein, der Browser lädt nichts von anderen Adressen. Weder Beitrittscode noch PIN stehen darin. Antwortet die Quiz-App nicht, bleibt die Startseite wie immer.
+
 ## Kit und Theme
 
 Tokens, Schriften, Kopfzeile, Tag/Nacht und das Dienst-Raster kommen aus dem Theme [Bauhaus-Kit](https://github.com/MoritzHammer/Bauhaus-Kit) (`themes/bauhaus-kit`, `static/kit`, nie von Hand ändern). Aktualisieren: `node <kit>/tools/sync-hugo.mjs .`, prüfen: `node themes/bauhaus-kit/check.mjs .`. Eigenes liegt in `layouts/` (Seiten, Fußzeile, Logo, `sw.js`-Erzeugung in `head-extra.html`). Das kleine Skript des Kits setzt Tag oder Nacht vor dem ersten Zeichnen und merkt sich die Wahl (`mh_theme`, gleiche Regel wie Bibliothek und Info). Lokal ansehen: `hugo server`, dort fehlt SSI, die Listen erscheinen erst im Container.
@@ -52,6 +58,8 @@ in `manifest.webmanifest` und den HTML-Seiten erhöhen, sonst behalten Geräte d
    | `PORT` | Port auf dem Host (8080 ist bei dir schon belegt) | `8091` |
    | `INTERNAL_NETS` | Netze, die alles sehen, mit Leerzeichen oder Komma getrennt, **ohne Anführungszeichen**. **Wireguard-Netz ergänzen**, z. B. `192.168.178.0/24 10.8.0.0/24` | `192.168.178.0/24 10.8.0.0/24` |
    | `TRUSTED_PROXIES` | IP/Netz des Reverse Proxys (z. B. Nginx Proxy Manager, Traefik). Nur dann wird `X-Forwarded-For` ausgewertet. | leer |
+   | `QUIZ_URL` | Quiz-App im Heimnetz, für die Liste der laufenden Quizze. `off` schaltet sie ab. | `http://192.168.178.90:8090` |
+   | `QUIZ_PUBLIC_URL` | Adresse, auf die die Einträge der Liste zeigen | `https://quiz.moritzhammer.org` |
 
 4. Optional **GitOps updates** aktivieren, dann zieht Portainer Änderungen aus `main` automatisch
    (Polling oder Webhook) und baut den Container neu.
